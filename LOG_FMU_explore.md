@@ -48,10 +48,10 @@ Specific goals - now reached:
 * Correct check for existance of model in simu() for OMSimulato / Done 261105
 * Now disp() also works for OMSimulator / Done 261106
 * Now describe() also works for OMSimulator - first applications / Done 261125
+* Check describe() - commented in two applications during testing / Done 261125
+* Improve describe() for OMSimulator for variables not in parLocation / Done 261125
 * 
 * Handle cstrProdMax etc for fmpy
-* Check describe() - commented in two applications during testing
-* Improve describe() for OMSimulator for variables not in parLocation
 * Take away model generation pyfmi and fmpy from the setup-file
 * And generate the states in the class
 * Handle default simulation time at least from OpenModelica FMUs

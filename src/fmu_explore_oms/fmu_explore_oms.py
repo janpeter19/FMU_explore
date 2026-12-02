@@ -26,6 +26,7 @@
 # 2026-11-24 - Bring in component_list_minimu as a new parameter to the class
 # 2026-11-25 - Corrected component_list_minimum to remain minimum even after call of describe_parts()
 # 2026-11-25 - Slight adjustemnet of simu('cont') by comment out print() commands for earlier troubleshooting
+# 2026-12-02 - Fix initialization of stateValue
 # ------------------------------------------------------------------------------------------------------------------
 
 import platform
@@ -102,9 +103,10 @@ class AdaptWith:
         # Create stateValue that later will be used to store final state
         # and used for initialization in 'cont'
         stateValue = {}
-        # More OMS code here...
+        stateValue = model.get_states_list()
         stateValue.update(self.timeDiscreteStates)
         self.stateValue = stateValue
+
 
     # ---------------------------------------------------------------------------------------------
 
