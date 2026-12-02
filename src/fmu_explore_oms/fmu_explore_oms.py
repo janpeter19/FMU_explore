@@ -103,7 +103,7 @@ class AdaptWith:
         # Create stateValue that later will be used to store final state
         # and used for initialization in 'cont'
         stateValue = {}
-        stateValue = model.get_states_list()
+        stateValue = self.model.get_states_list()
         stateValue.update(self.timeDiscreteStates)
         self.stateValue = stateValue
 
