@@ -45,7 +45,7 @@ Specific goals - now reached:
 * Reorganise the list of arguments for the class (and update notebooks) / Done 260911
 * Improved code: indentation, iterations in par(), init(), describe_parts() / Done 260921
 * Test if sufficient to create the model just inside the module / Done 260930
-* Correct check for existance of model in simu() for OMSimulato / Done 261105
+* Correct check for existance of model in simu() for OMSimulator / Done 261105
 * Now disp() also works for OMSimulator / Done 261106
 * Now describe() also works for OMSimulator - first applications / Done 261125
 * Check describe() - commented in two applications during testing / Done 261125
