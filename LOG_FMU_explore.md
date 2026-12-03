@@ -75,6 +75,8 @@ Improved code quality using pylint:
 ## Day to day notes in reversed time order 
 Note that commit ID are now given after the date and description (i.e. opposite to Git).  Far from all commits are described here though.
 
+2026-12-03 Now run all Colab applications with pre-release **version v1.2.10**. Decided to go for development of **version v1.3.0** that will harmonize all three modules and intended to be a true release.
+
 2026-12-02 Now simu('cont') is working and initialization of stateValue alsofor OMSimulator. Pre-release **version v1.2.10** and start development of **version v1.2.11**. Here is a problem for BPL\_YEAST\_COB\_Batch when simulation intervall is shorter than 0.1 (h) and we do normally use 0.033. Arun at LiU is working on that. Could be I just need to make a change in options for the simulation, but could also be a bug.
 
 2026-11-25 Now describe_parts() is compliant with the same function for the other two modules. Pre-release **version v1.2.9** out and start developement of  **version v1.2.10**. Remains to do simu('cont') at least.
