@@ -73,7 +73,6 @@ class AdaptWith:
         parValue,
         parLocation,
         parCheck,
-        model,
         fmu_model,
         fmu_process_diagram,
         MSL_usage,
@@ -108,6 +107,9 @@ class AdaptWith:
         self.sim_res = None
         self.t = None
         self.prevFinalTime = 0
+
+        # Create the model
+        self.model = load_fmu(self.fmu_model)
 
         # Create stateValue that later will be used to store final state
         # and used for initialization in 'cont'
