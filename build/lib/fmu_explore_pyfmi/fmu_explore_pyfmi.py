@@ -41,7 +41,7 @@
 # 2026-09-21 - Simplified the code for iteration over variables in describe_parts()
 # 2026-11-06 - Added function model_get to harmonize notebooks
 # 2026-11-10 - Corrected the initial update of the dictionary stateValue
-# 2026-12-03 - Started work on v1.3.0 to harmonize the three modules - eliminate model as parameter in pyfmi
+# 2026-12-03 - Started work on v1.3.0 to harmonize the three modules - eliminate model as parameter for pyfmi module
 # ------------------------------------------------------------------------------------------------------------------
 
 import platform
@@ -76,6 +76,7 @@ class AdaptWith:
         parCheck,
         fmu_model,
         fmu_process_diagram,
+        component_list_minimum,
         MSL_usage,
         MSL_version,
         BPL_version,
@@ -94,6 +95,7 @@ class AdaptWith:
         self.parCheck = parCheck
         self.fmu_model = fmu_model
         self.fmu_process_diagram = fmu_process_diagram
+        self.component_list_minimum = component_list_minimum
         self.MSL_usage = MSL_usage
         self.MSL_version = MSL_version
         self.BPL_version = BPL_version
@@ -426,6 +428,7 @@ class AdaptWith:
         """List model parts of the combined system."""
 
         model = self.model
+        component_list = self.component_list_minimum.copy()
 
         def model_component(variable_name):
             i = 0
