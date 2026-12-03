@@ -41,6 +41,7 @@
 # 2026-09-21 - Simplified the code for iteration over variables in describe_parts()
 # 2026-11-06 - Added function model_get to harmonize notebooks
 # 2026-11-10 - Corrected the initial update of the dictionary stateValue
+# 2026-12-03 - Started work on v1.3.0 to harmonize the three modules - eliminate model as parameter in pyfmi
 # ------------------------------------------------------------------------------------------------------------------
 
 import platform
@@ -113,7 +114,7 @@ class AdaptWith:
         # Create stateValue that later will be used to store final state
         # and used for initialization in 'cont'
         stateValue = {}
-        stateValue = model.get_states_list()
+        stateValue = self.model.get_states_list()
         stateValue.update(self.timeDiscreteStates)
         self.stateValue = stateValue
 
