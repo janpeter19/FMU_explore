@@ -428,7 +428,7 @@ class AdaptWith:
         """List model parts of the combined system."""
 
         model = self.model
-        component_list = self.component_list_minimum.copu()
+        component_list = self.component_list_minimum.copy()
 
         def model_component(variable_name):
             i = 0
