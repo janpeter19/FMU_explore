@@ -91,7 +91,6 @@ class AdaptWith:
         self.parValue = parValue
         self.parLocation = parLocation
         self.parCheck = parCheck
-        self.model = model
         self.fmu_model = fmu_model
         self.fmu_process_diagram = fmu_process_diagram
         self.MSL_usage = MSL_usage
