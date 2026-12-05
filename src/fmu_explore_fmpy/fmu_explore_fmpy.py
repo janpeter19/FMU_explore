@@ -24,6 +24,7 @@
 # 2026-09-21 - Simplified the code for iteration over kwarg in par() and init()
 # 2026-09-21 - Simplified the code for iteration over variables in describe_parts()
 # 2026-11-10 - Corrected the initial update of the dictionary stateValue
+# 2026-12-05 - Changed timeDiscreteStates to time_discrete_states
 # ------------------------------------------------------------------------------------------------------------------
 
 import platform
@@ -66,7 +67,7 @@ class AdaptWith:
         BPL_version,
         options,
         simulationTime,
-        timeDiscreteStates,
+        time_discrete_states,
         diagrams,
         ax,
         lines,
@@ -86,7 +87,7 @@ class AdaptWith:
         self.BPL_version = BPL_version
         self.options = options
         self.simulationTime = simulationTime
-        self.timeDiscreteStates = timeDiscreteStates
+        self.time_discrete_states = time_discrete_states
 
         self.diagrams = diagrams
         self.ax = ax
@@ -104,7 +105,7 @@ class AdaptWith:
             for variable in self.model_description.modelVariables
             if variable.derivative is not None
         }
-        stateValue.update(self.timeDiscreteStates)
+        stateValue.update(self.time_discrete_states)
         self.stateValue = stateValue
 
         stateValueInitial = {}
@@ -389,7 +390,7 @@ class AdaptWith:
         diagrams = self.diagrams
         ax = self.ax
         linecycler = self.linecycler
-        timeDiscreteStates = self.timeDiscreteStates
+        time_discrete_states = self.time_discrete_states
         stateValue = self.stateValue
         stateValueInitial = self.stateValueInitial
         stateValueInitialLoc = self.stateValueInitialLoc
