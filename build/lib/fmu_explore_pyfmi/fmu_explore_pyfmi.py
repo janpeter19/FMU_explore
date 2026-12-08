@@ -42,6 +42,8 @@
 # 2026-11-06 - Added function model_get to harmonize notebooks
 # 2026-11-10 - Corrected the initial update of the dictionary stateValue
 # 2026-12-03 - Started work on v1.3.0 to harmonize the three modules - eliminate model as parameter for pyfmi module
+# 2026-12-05 - Changed timeDiscreteStates to time_discrete_states
+# 2026-12-08 - Modified dscribe_parts() by eliminating component_list parameter
 # ------------------------------------------------------------------------------------------------------------------
 
 import platform
@@ -82,7 +84,7 @@ class AdaptWith:
         BPL_version,
         options,
         simulationTime,
-        timeDiscreteStates,
+        time_discrete_states,
         diagrams,
         ax,
         lines,
@@ -101,7 +103,7 @@ class AdaptWith:
         self.BPL_version = BPL_version
         self.options = options
         self.simulationTime = simulationTime
-        self.timeDiscreteStates = timeDiscreteStates
+        self.time_discrete_states = time_discrete_states
         self.diagrams = diagrams
         self.ax = ax
         self.lines = lines
@@ -117,7 +119,7 @@ class AdaptWith:
         # and used for initialization in 'cont'
         stateValue = {}
         stateValue = self.model.get_states_list()
-        stateValue.update(self.timeDiscreteStates)
+        stateValue.update(self.time_discrete_states)
         self.stateValue = stateValue
 
     # ---------------------------------------------------------------------------------------------
@@ -321,7 +323,7 @@ class AdaptWith:
         diagrams = self.diagrams
         ax = self.ax
         linecycler = self.linecycler
-        timeDiscreteStates = self.timeDiscreteStates
+        time_discrete_states = self.time_discrete_states
         stateValue = self.stateValue
         parValue = self.parValue
         parLocation = self.parLocation
@@ -424,7 +426,7 @@ class AdaptWith:
             print("Error: No simulation done")
 
 
-    def describe_parts(self, component_list=[]):
+    def describe_parts(self):
         """List model parts of the combined system."""
 
         model = self.model

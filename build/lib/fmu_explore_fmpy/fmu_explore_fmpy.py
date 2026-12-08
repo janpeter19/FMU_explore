@@ -24,6 +24,10 @@
 # 2026-09-21 - Simplified the code for iteration over kwarg in par() and init()
 # 2026-09-21 - Simplified the code for iteration over variables in describe_parts()
 # 2026-11-10 - Corrected the initial update of the dictionary stateValue
+# 2026-12-05 - Changed timeDiscreteStates to time_discrete_states
+# 2026-12-08 - Chabged model_description to model - as for PyFMI and OMSimulator in this package
+# 2026-12-08 - Include component_list_minimum as parameter to class
+# 2026-12-08 - Modified dscribe_parts() by eliminating component_list parameter
 # ------------------------------------------------------------------------------------------------------------------
 
 import platform
@@ -58,15 +62,16 @@ class AdaptWith:
         parLocation,
         parCheck,
         keyVariables,
-        model,
+#        model,
         fmu_model,
         fmu_process_diagram,
+        component_list_minimum,
         MSL_usage,
         MSL_version,
         BPL_version,
         options,
         simulationTime,
-        timeDiscreteStates,
+        time_discrete_states,
         diagrams,
         ax,
         lines,
@@ -78,15 +83,16 @@ class AdaptWith:
         self.parLocation = parLocation
         self.parCheck = parCheck
         self.keyVariables = keyVariables
-        self.model_description = model
+#        self.model_description = model
         self.fmu_model = fmu_model
         self.fmu_process_diagram = fmu_process_diagram
+        self.component_list_minimum = component_list_minimum
         self.MSL_usage = MSL_usage
         self.MSL_version = MSL_version
         self.BPL_version = BPL_version
         self.options = options
         self.simulationTime = simulationTime
-        self.timeDiscreteStates = timeDiscreteStates
+        self.time_discrete_states = time_discrete_states
 
         self.diagrams = diagrams
         self.ax = ax
@@ -96,15 +102,18 @@ class AdaptWith:
         self.sim_res = None
         self.t = None
         self.prevFinalTime = 0
+        
+        # Create model (or model:_description) from the link fmu_model: 
+        self.model = read_model_description(self.fmu_model)
 
         # Create stateValue that later will be used to store final state and used for initialization in 'cont':
         stateValue = {}
         stateValue = {
             variable.derivative.name: None
-            for variable in self.model_description.modelVariables
+            for variable in self.model.modelVariables
             if variable.derivative is not None
         }
-        stateValue.update(self.timeDiscreteStates)
+        stateValue.update(self.time_discrete_states)
         self.stateValue = stateValue
 
         stateValueInitial = {}
@@ -213,12 +222,14 @@ class AdaptWith:
     def model_get(self, parLoc):
         """Function corresponds to pyfmi model.get() but returns just a value and not a list"""
 
-        model_description = read_model_description(self.fmu_model)
+        #model_description = read_model_description(self.fmu_model)
+        model = self.model
+
         #      model_description = self.model_description
         sim_res = self.sim_res
         start_values = self.start_values
 
-        par_var = model_description.modelVariables
+        par_var = model.modelVariables
         for k in range(len(par_var)):
             if par_var[k].name == parLoc:
                 try:
@@ -250,9 +261,9 @@ class AdaptWith:
     def model_get_variable_description(self, parLoc):
         """Function corresponds to pyfmi model.get_variable_description() but returns just a value and not a list"""
 
-        model_description = read_model_description(self.fmu_model)
+        #model_description = read_model_description(self.fmu_model)
 
-        par_var = model_description.modelVariables
+        par_var = self.model.modelVariables
         value = [x.description for x in par_var if parLoc in x.name]
         return value[0]
 
@@ -260,9 +271,9 @@ class AdaptWith:
     def model_get_variable_unit(self, parLoc):
         """Function corresponds to pyfmi model.get_variable_unit() but returns just a value and not a list"""
 
-        model_description = read_model_description(self.fmu_model)
+        #model_description = read_model_description(self.fmu_model)
 
-        par_var = model_description.modelVariables
+        par_var = self.model.modelVariables
         value = [x.unit for x in par_var if parLoc in x.name]
         return value[0]
 
@@ -389,7 +400,7 @@ class AdaptWith:
         diagrams = self.diagrams
         ax = self.ax
         linecycler = self.linecycler
-        timeDiscreteStates = self.timeDiscreteStates
+        time_discrete_states = self.time_discrete_states
         stateValue = self.stateValue
         stateValueInitial = self.stateValueInitial
         stateValueInitialLoc = self.stateValueInitialLoc
@@ -397,7 +408,8 @@ class AdaptWith:
         parValue = self.parValue
         parLocation = self.parLocation
         fmu_model = self.fmu_model
-        model_description = read_model_description(fmu_model)
+        #model_description = read_model_description(fmu_model)
+        model = self.model
         prevFinalTime = self.prevFinalTime
         external_function = self.external_function
 
@@ -410,7 +422,7 @@ class AdaptWith:
 
             output = []
             variables = [
-                v for v in model_description.modelVariables if v.causality == "local"
+                v for v in model.modelVariables if v.causality == "local"
             ]
 
             for j in range(len(diagrams)):
@@ -530,10 +542,11 @@ class AdaptWith:
             print("Error: No simulation done")
 
 
-    def describe_parts(self, component_list=[]):
+    def describe_parts(self):
         """List model parts of the combined system."""
 
-        model_description = self.model_description
+        model = self.model
+        component_list = self.component_list_minimum.copy()
 
         def model_component(variable_name):
             i = 0
@@ -561,7 +574,7 @@ class AdaptWith:
                 name = ""
             return name
 
-        variables = [v.name for v in model_description.modelVariables]
+        variables = [v.name for v in model.modelVariables]
 
         for i, name in enumerate(variables):
             component = model_component(variables[i])
@@ -602,7 +615,7 @@ class AdaptWith:
             print(description, "[", unit, "]")
 
         elif name == "process":
-            print(read_model_description(fmu_model).description)
+            print(self.model.description)
 
         elif name in parLocation.keys():
             description = self.model_get_variable_description(parLocation[name])
@@ -620,7 +633,7 @@ class AdaptWith:
                 print(description, ":", np.round(value, decimals), "[", unit, "]")
 
         else:
-            description = self.model_get_variable_description(name)
+            description = model_get_variable_description(name)
             value = self.model_get(name)
             try:
                 unit = self.model_get_variable_unit(name)
@@ -688,10 +701,10 @@ class AdaptWith:
         MSL_version = self.MSL_version
         BPL_version = self.BPL_version
         fmu_model = self.fmu_model
-        model_description = self.model_description
+        model = self.model
 
         constants = [
-            v for v in model_description.modelVariables if v.causality == "local"
+            v for v in model.modelVariables if v.causality == "local"
         ]
 
         print()
@@ -703,14 +716,14 @@ class AdaptWith:
         except PackageNotFoundError:
             print(" -Scipy: not installed in the notebook")
         print(" -FMPy:", version("fmpy"))
-        print(" -FMU by:", read_model_description(fmu_model).generationTool)
-        print(" -FMI:", read_model_description(fmu_model).fmiVersion)
-        if model_description.modelExchange is None:
+        print(" -FMU by:", model.generationTool)
+        print(" -FMI:", model.fmiVersion)
+        if model.modelExchange is None:
             print(" -Type: CS")
         else:
             print(" -Type: ME")
-        print(" -Name:", read_model_description(fmu_model).modelName)
-        print(" -Generated:", read_model_description(fmu_model).generationDateAndTime)
+        print(" -Name:", model.modelName)
+        print(" -Generated:", model.generationDateAndTime)
         print(" -MSL:", MSL_version)
         print(" -Description:", BPL_version)
         print(" -Interaction: FMU_explore version", version("FMU_explore"))

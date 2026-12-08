@@ -43,6 +43,7 @@
 # 2026-11-10 - Corrected the initial update of the dictionary stateValue
 # 2026-12-03 - Started work on v1.3.0 to harmonize the three modules - eliminate model as parameter for pyfmi module
 # 2026-12-05 - Changed timeDiscreteStates to time_discrete_states
+# 2026-12-08 - Modified dscribe_parts() by eliminating component_list parameter
 # ------------------------------------------------------------------------------------------------------------------
 
 import platform
@@ -425,7 +426,7 @@ class AdaptWith:
             print("Error: No simulation done")
 
 
-    def describe_parts(self, component_list=[]):
+    def describe_parts(self):
         """List model parts of the combined system."""
 
         model = self.model

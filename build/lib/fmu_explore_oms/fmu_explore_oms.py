@@ -27,6 +27,7 @@
 # 2026-11-25 - Corrected component_list_minimum to remain minimum even after call of describe_parts()
 # 2026-11-25 - Slight adjustemnet of simu('cont') by comment out print() commands for earlier troubleshooting
 # 2026-12-02 - Fix initialization of stateValue
+# 2026-12-05 - Changed timeDiscreteStates to time_discrete_states
 # ------------------------------------------------------------------------------------------------------------------
 
 import platform
@@ -68,7 +69,7 @@ class AdaptWith:
         BPL_version,
         options,
         simulationTime,
-        timeDiscreteStates,
+        time_discrete_states,
         diagrams,
         ax,
         lines,
@@ -87,7 +88,7 @@ class AdaptWith:
         self.BPL_version = BPL_version
         self.options = options
         self.simulationTime = simulationTime
-        self.timeDiscreteStates = timeDiscreteStates
+        self.time_discrete_states = time_discrete_states
         self.diagrams = diagrams
         self.ax = ax
         self.lines = lines
@@ -104,7 +105,7 @@ class AdaptWith:
         # and used for initialization in 'cont'
         stateValue = {}
         stateValue = self.model.get_states_list()
-        stateValue.update(self.timeDiscreteStates)
+        stateValue.update(self.time_discrete_states)
         self.stateValue = stateValue
 
 
