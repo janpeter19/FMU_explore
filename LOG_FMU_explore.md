@@ -58,6 +58,7 @@ Specific goals - now reached:
 * Handle component\_list\_minimum and bring to the class
 
 Tentative release note for version 1.3.0 say with new parameter list
+
 * Skip model and only use link to fmu_model
 * Transfer component_list_minimum to the class - and delete it from workspace
 
@@ -74,6 +75,14 @@ Improved code quality using pylint:
 
 ## Day to day notes in reversed time order 
 Note that commit ID are now given after the date and description (i.e. opposite to Git).  Far from all commits are described here though.
+
+2026-12-08
+Check a few things
+
+* Git version is today 2.16.3
+* Latest for FMU_explore is: commit e6ec04b741bf08d107e847f549b6fa4abacc5b8a
+
+2026-12-08 Now all applications done with fmu\_explore\_pyfmi v1.3.0 both in Windows and Colab Linux. Next step is to update fmu\_explore\_fmpy.
 
 2026-12-03 Now run all Colab applications with pre-release **version v1.2.10**. Decided to go for development of **version v1.3.0** that will harmonize all three modules and intended to be a true release.
 
