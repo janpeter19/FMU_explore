@@ -44,6 +44,7 @@
 # 2026-12-03 - Started work on v1.3.0 to harmonize the three modules - eliminate model as parameter for pyfmi module
 # 2026-12-05 - Changed timeDiscreteStates to time_discrete_states
 # 2026-12-08 - Modified dscribe_parts() by eliminating component_list parameter
+# 2026-12-09 - Clean-code 1 as preparation for release v1.3.0
 # ------------------------------------------------------------------------------------------------------------------
 
 import platform
@@ -115,8 +116,7 @@ class AdaptWith:
         # Create the model
         self.model = load_fmu(self.fmu_model)
 
-        # Create stateValue that later will be used to store final state
-        # and used for initialization in 'cont'
+        # Create the stateValue to store final state and for initialization in 'cont'
         stateValue = {}
         stateValue = self.model.get_states_list()
         stateValue.update(self.time_discrete_states)

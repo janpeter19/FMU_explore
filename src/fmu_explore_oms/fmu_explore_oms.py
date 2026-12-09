@@ -28,6 +28,7 @@
 # 2026-11-25 - Slight adjustemnet of simu('cont') by comment out print() commands for earlier troubleshooting
 # 2026-12-02 - Fix initialization of stateValue
 # 2026-12-05 - Changed timeDiscreteStates to time_discrete_states
+# 2026-12-09 - Clean-code 1 as preparation for release v1.3.0
 # ------------------------------------------------------------------------------------------------------------------
 
 import platform
@@ -101,8 +102,7 @@ class AdaptWith:
         # Create the model
         self.model = oms.FMU(self.fmu_model)
 
-        # Create stateValue that later will be used to store final state
-        # and used for initialization in 'cont'
+        # Create the stateValue to store final state and for initialization in 'cont'
         stateValue = {}
         stateValue = self.model.get_states_list()
         stateValue.update(self.time_discrete_states)
@@ -386,16 +386,12 @@ class AdaptWith:
                             self.model.setValue(key[:-10] + "D_start", self.stateValue[key])
                         else:
                             self.model.setValue(key + "_start", self.stateValue[key])
-#                            print(self.stateValue[key])
                     elif key[-3] == "[":
                         self.model.setValue(key[:-3] + "_start" + key[-3:], self.stateValue[key])
-#                        print(self.stateValue[key])
                     elif key[-4] == "[":
                         self.model.setValue(key[:-4] + "_start" + key[-4:], self.stateValue[key])
-#                        print(self.stateValue[key])
                     elif key[-5] == "[":
                         self.model.setValue(key[:-5] + "_start" + key[-5:], self.stateValue[key])
-#                        print(self.stateValue[key])
                     else:
                         print("The state vecotr has more than 1000 states")
                         break
