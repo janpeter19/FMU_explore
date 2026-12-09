@@ -28,6 +28,7 @@
 # 2026-12-08 - Chabged model_description to model - as for PyFMI and OMSimulator in this package
 # 2026-12-08 - Include component_list_minimum as parameter to class
 # 2026-12-08 - Modified dscribe_parts() by eliminating component_list parameter
+# 2026-12-09 - Clean-code 1 as preparation for release v1.3.0
 # ------------------------------------------------------------------------------------------------------------------
 
 import platform
@@ -62,7 +63,6 @@ class AdaptWith:
         parLocation,
         parCheck,
         keyVariables,
-#        model,
         fmu_model,
         fmu_process_diagram,
         component_list_minimum,
@@ -83,7 +83,6 @@ class AdaptWith:
         self.parLocation = parLocation
         self.parCheck = parCheck
         self.keyVariables = keyVariables
-#        self.model_description = model
         self.fmu_model = fmu_model
         self.fmu_process_diagram = fmu_process_diagram
         self.component_list_minimum = component_list_minimum
@@ -93,7 +92,6 @@ class AdaptWith:
         self.options = options
         self.simulationTime = simulationTime
         self.time_discrete_states = time_discrete_states
-
         self.diagrams = diagrams
         self.ax = ax
         self.lines = lines
@@ -106,7 +104,7 @@ class AdaptWith:
         # Create model (or model:_description) from the link fmu_model: 
         self.model = read_model_description(self.fmu_model)
 
-        # Create stateValue that later will be used to store final state and used for initialization in 'cont':
+        # Create the stateValue to store final state and for initialization in 'cont'
         stateValue = {}
         stateValue = {
             variable.derivative.name: None
@@ -222,10 +220,8 @@ class AdaptWith:
     def model_get(self, parLoc):
         """Function corresponds to pyfmi model.get() but returns just a value and not a list"""
 
-        #model_description = read_model_description(self.fmu_model)
         model = self.model
 
-        #      model_description = self.model_description
         sim_res = self.sim_res
         start_values = self.start_values
 
@@ -261,8 +257,6 @@ class AdaptWith:
     def model_get_variable_description(self, parLoc):
         """Function corresponds to pyfmi model.get_variable_description() but returns just a value and not a list"""
 
-        #model_description = read_model_description(self.fmu_model)
-
         par_var = self.model.modelVariables
         value = [x.description for x in par_var if parLoc in x.name]
         return value[0]
@@ -270,8 +264,6 @@ class AdaptWith:
 
     def model_get_variable_unit(self, parLoc):
         """Function corresponds to pyfmi model.get_variable_unit() but returns just a value and not a list"""
-
-        #model_description = read_model_description(self.fmu_model)
 
         par_var = self.model.modelVariables
         value = [x.unit for x in par_var if parLoc in x.name]
@@ -408,7 +400,6 @@ class AdaptWith:
         parValue = self.parValue
         parLocation = self.parLocation
         fmu_model = self.fmu_model
-        #model_description = read_model_description(fmu_model)
         model = self.model
         prevFinalTime = self.prevFinalTime
         external_function = self.external_function
