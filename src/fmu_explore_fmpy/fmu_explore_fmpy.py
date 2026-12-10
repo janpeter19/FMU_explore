@@ -29,6 +29,7 @@
 # 2026-12-08 - Include component_list_minimum as parameter to class
 # 2026-12-08 - Modified dscribe_parts() by eliminating component_list parameter
 # 2026-12-09 - Clean-code 1 as preparation for release v1.3.0
+# 2026-12-10 - Correction in model_get_variable_description()
 # ------------------------------------------------------------------------------------------------------------------
 
 import platform
@@ -624,7 +625,7 @@ class AdaptWith:
                 print(description, ":", np.round(value, decimals), "[", unit, "]")
 
         else:
-            description = model_get_variable_description(name)
+            description = self.model_get_variable_description(name)
             value = self.model_get(name)
             try:
                 unit = self.model_get_variable_unit(name)
