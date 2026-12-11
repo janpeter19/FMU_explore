@@ -79,6 +79,8 @@ Note that commit ID are now given after the date and description (i.e. opposite 
 2026-12-11
 Yesterday FMU\_explore **version v1.3.0** released, and today all applications updated. The development version now v1.3.1.
 
+commit: 6c16d9c1b11af1ec022c7dd9e00016e9c95f7cb8
+
 2026-12-08
 Check a few things
 
