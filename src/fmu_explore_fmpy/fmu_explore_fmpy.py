@@ -25,7 +25,7 @@
 # 2026-09-21 - Simplified the code for iteration over variables in describe_parts()
 # 2026-11-10 - Corrected the initial update of the dictionary stateValue
 # 2026-12-05 - Changed timeDiscreteStates to time_discrete_states
-# 2026-12-08 - Chabged model_description to model - as for PyFMI and OMSimulator in this package
+# 2026-12-08 - Chamged model_description to model - as for PyFMI and OMSimulator in this package
 # 2026-12-08 - Include component_list_minimum as parameter to class
 # 2026-12-08 - Modified dscribe_parts() by eliminating component_list parameter
 # 2026-12-09 - Clean-code 1 as preparation for release v1.3.0

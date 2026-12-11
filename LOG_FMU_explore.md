@@ -76,6 +76,9 @@ Improved code quality using pylint:
 ## Day to day notes in reversed time order 
 Note that commit ID are now given after the date and description (i.e. opposite to Git).  Far from all commits are described here though.
 
+2026-12-11
+Yesterday FMU\_explore **version v1.3.0** released, and today all applications updated. The development version now v1.3.1.
+
 2026-12-08
 Check a few things
 
