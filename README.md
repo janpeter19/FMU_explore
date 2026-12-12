@@ -19,7 +19,7 @@ Here is a need in a Jupyter notebook context for:
 
 The package <code>FMU\_explore</code> try to meet these needs, by introducing a handfull of functions adapted to the context of the application. The user provides short names of important parameters and variables as well as definitions of standard plots. The main ideas behind the package were presented in OpenModelica workshops a few years ago, see references below.
 
-The package contains one module for each simulator-engine:
+The package contains one module for each FMU simulator-engine:
 
 * <code>fmu\_explore\_pyfmi</code> - using PyFMI - https://github.com/modelon-community/PyFMI
 * <code>fmu\_explore\_fmpy</code> - using FMPy - https://github.com/CATIA-Systems/FMPy
