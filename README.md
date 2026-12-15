@@ -26,7 +26,7 @@ The package contains one module for each FMU simulator-engine:
 
 and recently developed a module also for:
 
-* <code>fmu\_explore\_oms</code> - using OMSimulator pre-release v3.0.0 - https://github.com/OpenModelica/OMSimulator
+* <code>fmu\_explore\_oms</code> - using OMSimulator pre-release v3.0.0 - https://github.com/OpenModelica/OMSimulator/releases/tag/v3.0.0
 
 License information: The package FMU\_explore is shared under the GPL 3.0 license.
 
