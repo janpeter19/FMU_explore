@@ -1,5 +1,5 @@
 # FMU_explore
-The purpose of this software is to provide a simplified, yet powerful, interface to run simulations in Jupyter notebooks in a Python environment using pre-compiled FMUs from Modelica distributions. 
+The purpose of this software is to provide a simplified, yet powerful, interface to run simulations in Jupyter notebooks in a Python environment using pre-compiled FMUs from a Modelica language implementation. 
 
 The simplified interface is especially useful when simulations are used in teaching where the focus is on dynamics of the process, rather than on Python scripting. The examples below illustrate the virtue of the simplified user interface.
 
@@ -14,12 +14,12 @@ Here is a need in a Jupyter notebook context for:
 
 * Simplified code
 * Improved readability
-* Facilitate change of simulator-engine without changing the notebook
+* Facilitate change of FMU simulator engine without changing the notebook
 * Same notebook for both Windows and Linux environment
 
 The package <code>FMU\_explore</code> try to meet these needs, by introducing a handfull of functions adapted to the context of the application. The user provides short names of important parameters and variables as well as definitions of standard plots. The main ideas behind the package were presented in OpenModelica workshops a few years ago, see references below.
 
-The package contains one module for each FMU simulator-engine:
+The package contains one module for each FMU simulator engine:
 
 * <code>fmu\_explore\_pyfmi</code> - using PyFMI - https://github.com/modelon-community/PyFMI
 * <code>fmu\_explore\_fmpy</code> - using FMPy - https://github.com/CATIA-Systems/FMPy
