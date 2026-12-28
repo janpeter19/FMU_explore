@@ -51,16 +51,13 @@ Specific goals - now reached:
 * Check describe() - commented in two applications during testing / Done 261125
 * Improve describe() for OMSimulator for variables not in parLocation / Done 261125
 * Generate the states in the class also for OMSimulator / Done 261202
-* 
+* Take away model generation pyfmi and fmpy from the setup-file / Done 261208
+* Handle component\_list\_minimum and bring to the class / Done 261210
+* Handle cstrProdMax etc for oms / Done 261228
+
 * Handle cstrProdMax etc for fmpy
-* Take away model generation pyfmi and fmpy from the setup-file
 * Handle default simulation time at least from OpenModelica FMUs
-* Handle component\_list\_minimum and bring to the class
 
-Tentative release note for version 1.3.0 say with new parameter list
-
-* Skip model and only use link to fmu_model
-* Transfer component_list_minimum to the class - and delete it from workspace
 
 Improved code quality using pylint:
 
@@ -75,6 +72,12 @@ Improved code quality using pylint:
 
 ## Day to day notes in reversed time order 
 Note that commit ID are now given after the date and description (i.e. opposite to Git).  Far from all commits are described here though.
+
+2026-12-28 Corrected setup-files and Jupyte notebook for OMSimulator so that cstrProdMax() could be handled for the applications of Chemostat and Perfusion. The key is to use the package builtins in the notebook. This is also used for IEC application. 
+
+Remains to do similar adjustments for FMPy notebook.
+
+2026-12-15 I have now tested all applications with the lateset release of OMSimulator called post254. No problems at all.
 
 2026-12-11
 Yesterday FMU\_explore **version v1.3.0** released, and today all applications updated. The development version now v1.3.1.
