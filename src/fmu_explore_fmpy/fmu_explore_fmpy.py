@@ -227,7 +227,7 @@ class AdaptWith:
         sim_res = self.sim_res
         start_values = self.start_values
 
-        if parLoc in start.values.keys():
+        if parLoc in start_values.keys():
             value = start_values[parLoc]
         else:
             par_var = model.modelVariables
