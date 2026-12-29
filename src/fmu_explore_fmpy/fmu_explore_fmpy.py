@@ -30,6 +30,7 @@
 # 2026-12-08 - Modified dscribe_parts() by eliminating component_list parameter
 # 2026-12-09 - Clean-code 1 as preparation for release v1.3.0
 # 2026-12-10 - Correction in model_get_variable_description()
+# 2026-12-29 - Correction of model_get()
 # ------------------------------------------------------------------------------------------------------------------
 
 import platform
@@ -226,32 +227,33 @@ class AdaptWith:
         sim_res = self.sim_res
         start_values = self.start_values
 
-        par_var = model.modelVariables
-        for k in range(len(par_var)):
-            if par_var[k].name == parLoc:
-                try:
-                    if (par_var[k].causality in ["local"]) & (
-                        par_var[k].variability in ["constant"]
-                    ):
-                        value = float(par_var[k].start)
-                    elif par_var[k].causality in ["parameter"]:
-                        value = float(par_var[k].start)
-                    elif par_var[k].causality in ["calculatedParameter"]:
-                        value = float(sim_res[par_var[k].name][0])
-                    elif par_var[k].name in start_values.keys():
-                        value = start_values[par_var[k].name]
-                    elif par_var[k].variability == "continuous":
-                        try:
-                            timeSeries = sim_res[par_var[k].name]
-                            value = float(timeSeries[-1])
-                        except (AttributeError, ValueError):
+        if parLoc in start.values.keys():
+            value = start_values[parLoc]
+        else:
+            par_var = model.modelVariables
+            for k in range(len(par_var)):
+                if par_var[k].name == parLoc:
+                    try:
+                        if (par_var[k].causality in ["local"]) & (
+                            par_var[k].variability in ["constant"]
+                        ):
+                            value = float(par_var[k].start)
+                        elif par_var[k].causality in ["parameter"]:
+                            value = float(par_var[k].start)
+                        elif par_var[k].causality in ["calculatedParameter"]:
+                            value = float(sim_res[par_var[k].name][0])
+                        elif par_var[k].variability == "continuous":
+                            try:
+                                timeSeries = sim_res[par_var[k].name]
+                                value = float(timeSeries[-1])
+                            except (AttributeError, ValueError):
+                                value = None
+                                print("Variable not logged")
+                        else:
                             value = None
-                            print("Variable not logged")
-                    else:
+                    except NameError:
+                        print("Error: Information available after first simulation")
                         value = None
-                except NameError:
-                    print("Error: Information available after first simulation")
-                    value = None
         return value
 
 
@@ -448,9 +450,9 @@ class AdaptWith:
                     )
                 ),
             )
-            self.start_values = start_values
-            self.sim_res = sim_res
-            self.t = sim_res["time"]
+            self.start_values = start_values.copy()
+            self.sim_res = sim_res.copy()
+            self.t = sim_res["time"].copy()
             simulationDone = True
 
         elif mode in ["Continued", "continued", "cont"]:
