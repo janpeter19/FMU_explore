@@ -54,8 +54,9 @@ Specific goals - now reached:
 * Take away model generation pyfmi and fmpy from the setup-file / Done 261208
 * Handle component\_list\_minimum and bring to the class / Done 261210
 * Handle cstrProdMax etc for oms / Done 261228
+* Handle cstrProdMax etc for fmpy / Done 261229
+* Correct function model_get() for FMPy / Done 261229
 
-* Handle cstrProdMax etc for fmpy
 * Handle default simulation time at least from OpenModelica FMUs
 
 
@@ -72,6 +73,8 @@ Improved code quality using pylint:
 
 ## Day to day notes in reversed time order 
 Note that commit ID are now given after the date and description (i.e. opposite to Git).  Far from all commits are described here though.
+
+2026-12-29 Found that the problem in FMPy for cstrProdMax() was related to an error in model_get() and now fixed. This bug I documented in "issues" and made a maintenance updte of FMU\_explore to **ver 1.3.1** and development now set to ver1.3.2.
 
 2026-12-28 Corrected setup-files and Jupyte notebook for OMSimulator so that cstrProdMax() could be handled for the applications of Chemostat and Perfusion. The key is to use the package builtins in the notebook. This is also used for IEC application. 
 
